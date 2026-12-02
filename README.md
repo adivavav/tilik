@@ -1,25 +1,31 @@
 # Tilik
 
-Tilik adalah portal helpdesk internal untuk mengelola permintaan karyawan dan memantau target layanan (SLA). Demo mencakup IT Support, Fasilitas, dan Administrasi.
+**Portal helpdesk internal untuk pengelolaan tiket dan pemantauan SLA.**
 
-## Alur kerja
+Tilik memberi karyawan satu tempat untuk mengajukan bantuan IT, melaporkan masalah fasilitas, atau mengurus kebutuhan administrasi. Tim layanan mendapat antrean kerja yang menunjukkan siapa yang menangani setiap tiket, tindakan yang masih ditunggu, dan kapan target layanan akan terlewati.
 
-| Peran | Tanggung jawab |
+## Kemampuan produk
+
+| Fitur | Cara kerjanya |
 | --- | --- |
-| Karyawan | Mengajukan tiket, membalas pertanyaan, dan mengonfirmasi solusi atau membuka kembali tiket. |
-| Petugas | Menangani tiket di timnya, mengirim balasan, dan mengajukan solusi. |
-| Supervisor | Menugaskan atau mengalihkan tiket kepada petugas aktif di timnya. |
-| Admin | Mengelola akun, tim, target SLA, dan riwayat perubahan. |
+| Antrean layanan | Pencarian, filter, dan paginasi dari server memudahkan pengguna menemukan tiket yang boleh mereka akses. |
+| Penugasan | Supervisor menugaskan atau mengalihkan tiket ke petugas aktif di timnya. Jika petugas pindah tim atau dinonaktifkan, tiket terbukanya kembali ke antrean tim. |
+| SLA | Target respons pertama dan penyelesaian dihitung terpisah berdasarkan jam kerja dan hari libur. Waktu dijeda saat tim menunggu informasi, lalu berjalan kembali ketika pemohon membalas. |
+| Konfirmasi solusi | Pemohon bisa menutup tiket setelah masalah selesai atau mengembalikannya ke tim jika masih perlu ditangani. |
+| Pengaturan | Admin mengelola akun, tim, katalog layanan, dan target SLA. Riwayat mencatat pelaku, waktu, serta nilai sebelum dan sesudah perubahan. |
 
-SLA respons pertama dan penyelesaian dihitung terpisah dalam jam kerja. Saat tiket menunggu informasi dari pemohon, SLA dijeda dan dilanjutkan ketika pemohon membalas. Antrean mendukung pencarian, filter, dan paginasi dari server.
+## Peran pengguna
 
-## Teknologi
+- **Karyawan** mengajukan permintaan dan mengikuti perkembangan tiketnya.
+- **Petugas** menangani tiket, berkomunikasi dengan pemohon, dan mengajukan solusi.
+- **Supervisor** mengoordinasikan penugasan dan memantau tenggat di timnya.
+- **Admin** mengatur akun, layanan, dan kebijakan SLA.
 
-- Next.js, React, dan TypeScript untuk antarmuka.
-- Laravel dan Sanctum untuk API serta autentikasi sesi.
-- MySQL untuk data aplikasi. SQLite dalam memori untuk tes backend.
+## Arsitektur
 
-## Menjalankan secara lokal
+**Next.js, React, dan TypeScript** menyediakan antarmuka. **Laravel** mengelola API, aturan penugasan, dan perhitungan SLA. **Laravel Sanctum** menangani autentikasi sesi. **MySQL** menyimpan tiket, komentar, dan riwayat perubahan.
+
+## Instalasi lokal
 
 Siapkan Node.js 20.9+, PHP 8.2+ dengan `pdo_mysql`, Composer, dan MySQL. Dari folder proyek, jalankan:
 
@@ -43,24 +49,4 @@ Jalankan Laravel dengan `php artisan serve --host=127.0.0.1 --port=8000` dari fo
 
 Dari folder proyek, buka terminal kedua dan jalankan `npm run dev -- --hostname 127.0.0.1`. Buka [portal lokal](http://127.0.0.1:3000). Next.js meneruskan permintaan API ke Laravel melalui proxy lokal. Gunakan `127.0.0.1` secara konsisten agar konfigurasi sesi cocok.
 
-## Demo portofolio
-
-Setel `APP_ENV=local` dan isi `HELPDESK_DEMO_PASSWORD` dengan kata sandi khusus demo sepanjang 12–72 byte. Dari folder `backend`, jalankan `php artisan db:seed --class=PortfolioSeeder`.
-
-1. Masuk sebagai `rani@helpdesk.test` dan buat tiket IT Support.
-2. Masuk sebagai `supervisor.it@helpdesk.test` dan tugaskan tiket kepada Dimas.
-3. Masuk sebagai `dimas@helpdesk.test`, kirim balasan publik, lalu minta informasi tambahan. Balas sebagai Rani untuk melihat SLA berjalan kembali.
-4. Ajukan solusi sebagai Dimas, lalu konfirmasi atau buka kembali tiket sebagai Rani.
-5. Masuk sebagai `admin@helpdesk.test` untuk melihat Pengaturan dan riwayat perubahan.
-
-Semua akun demo memakai kata sandi yang ditetapkan di lingkungan lokal.
-
-## Pemeriksaan pengembangan
-
-| Pemeriksaan | Perintah |
-| --- | --- |
-| Lint frontend | `npm run lint` |
-| Build frontend | `npm run build` |
-| Tes backend | `php artisan test` dari folder `backend` dengan ekstensi `pdo_sqlite` |
-
-Publikasi repositori di GitHub menyimpan kode sumber. Menjalankan portal di internet juga memerlukan hosting untuk Next.js, Laravel, dan MySQL.
+Untuk mengisi database dengan data fiktif, setel `APP_ENV=local` dan `HELPDESK_DEMO_PASSWORD` di `backend/.env`, lalu jalankan `php artisan db:seed --class=PortfolioSeeder` dari folder `backend`.
