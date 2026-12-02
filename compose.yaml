@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_DATABASE: helpdesk
+      MYSQL_USER: helpdesk
+      MYSQL_PASSWORD: "${HELPDESK_MYSQL_PASSWORD:?Set HELPDESK_MYSQL_PASSWORD}"
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - helpdesk_mysql:/var/lib/mysql
+
+volumes:
+  helpdesk_mysql:
